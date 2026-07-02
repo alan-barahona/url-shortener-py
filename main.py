@@ -12,13 +12,13 @@ class URLRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "¡Benvenuti all'accorciatore di URL di Alan! API attiva."}
+    return {"message": "¡Welcome to Alan's URL Shortener! API active."}
 
 
 @app.post("/shorten")
 def shorten_url(request: URLRequest):
     if not request.url.startswith(("http://", "https://")):
-        raise HTTPException(status_code=400, detail="L'URL deve iniziare con http:// or https://")
+        raise HTTPException(status_code=400, detail="The URL must begin with http:// or https://")
     
    
     code = create_short_url(request.url)
@@ -41,4 +41,4 @@ def redirect_to_url(short_code: str):
         return RedirectResponse(url=original_url)
     
     
-    raise HTTPException(status_code=404, detail="Codice URL non trovato o non valido")
+    raise HTTPException(status_code=404, detail="URL code not found or invalid")
